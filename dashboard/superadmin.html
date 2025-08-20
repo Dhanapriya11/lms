@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard - School LMS</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <h1>School LMS</h1>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search users, content, reports...">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Super+Admin&background=4361ee&color=fff" alt="User">
+                    <span class="user-name">Super Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="dashboard-main">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="active">
+                            <a href="#"><i class="fas fa-home"></i> Dashboard</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-users"></i> User Management</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-chart-bar"></i> Analytics & Reports</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-file-alt"></i> Content Management</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-calendar"></i> Calendar & Events</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-comments"></i> Communications</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-graduation-cap"></i> Opportunities</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-shield-alt"></i> Security & Settings</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-history"></i> System Logs</a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="fas fa-question-circle"></i> Help & Support</a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Dashboard Content -->
+            <main class="dashboard-content">
+                <div class="content-header">
+                    <h1>Dashboard</h1>
+                    <div class="breadcrumb">
+                        <a href="#">Home</a> / <span>Dashboard</span>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon students">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,248</h3>
+                            <p>Students</p>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon teachers">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>86</h3>
+                            <p>Teachers</p>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>5%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon parents">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>2,496</h3>
+                            <p>Parents</p>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>8%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon activity">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>89%</h3>
+                            <p>Platform Activity</p>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>3%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h2>User Activity</h2>
+                            <div class="chart-actions">
+                                <button class="btn btn-outline">Weekly</button>
+                                <button class="btn btn-primary">Monthly</button>
+                                <button class="btn btn-outline">Yearly</button>
+                            </div>
+                        </div>
+                        <canvas id="activityChart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h2>Role Distribution</h2>
+                        </div>
+                        <canvas id="roleChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3>Role Management</h3>
+                        <p>Create and manage roles with precise permissions</p>
+                        <button class="btn btn-primary">Manage Roles</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3>Lifecycle Automation</h3>
+                        <p>Handle admissions, promotions, and transfers</p>
+                        <button class="btn btn-primary">Configure</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>AI Prediction</h3>
+                        <p>Identify students at academic risk</p>
+                        <button class="btn btn-primary">View Predictions</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h3>Content Moderation</h3>
+                        <p>Review and control educational content</p>
+                        <button class="btn btn-primary">Moderate</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Calendar Automation</h3>
+                        <p>Configure academic calendars and events</p>
+                        <button class="btn btn-primary">Manage Calendar</button>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3>Parent Communication</h3>
+                        <p>Configure real-time alerts and notifications</p>
+                        <button class="btn btn-primary">Configure Alerts</button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <div class="activity-header">
+                        <h2>Recent Activity</h2>
+                        <button class="btn btn-outline">View All</button>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>New Student Registered</h4>
+                                <p>John Doe registered as a student</p>
+                                <span class="activity-time">2 minutes ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-file-upload"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Content Uploaded</h4>
+                                <p>Mathematics lesson plan uploaded by Teacher Smith</p>
+                                <span class="activity-time">15 minutes ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Event Scheduled</h4>
+                                <p>Annual Science Fair scheduled for next month</p>
+                                <span class="activity-time">1 hour ago</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Alert Sent</h4>
+                                <p>Attendance alert sent to 50 parents</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-left">
+                <p>&copy; 2025 School LMS. All rights reserved.</p>
+            </div>
+            <div class="footer-right">
+                <p>Version 1.0.0</p>
+                <p>System Status: <span class="status-online">Online</span></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script>
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Activity Chart
+            const activityCtx = document.getElementById('activityChart').getContext('2d');
+            const activityChart = new Chart(activityCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Student Activity',
+                        data: [65, 78, 82, 75, 90, 85, 95],
+                        borderColor: '#4361ee',
+                        backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Teacher Activity',
+                        data: [45, 52, 58, 50, 65, 60, 70],
+                        borderColor: '#3a0ca3',
+                        backgroundColor: 'rgba(58, 12, 163, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Role Distribution Chart
+            const roleCtx = document.getElementById('roleChart').getContext('2d');
+            const roleChart = new Chart(roleCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Students', 'Teachers', 'Parents', 'Admins', 'Super Admins'],
+                    datasets: [{
+                        data: [1248, 86, 2496, 12, 1],
+                        backgroundColor: [
+                            '#4361ee',
+                            '#3a0ca3',
+                            '#4cc9f0',
+                            '#f72585',
+                            '#7209b7'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
